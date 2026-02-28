@@ -1,0 +1,140 @@
+{
+  "agent_name": "Contract Review Coordinator",
+  "agent_id": "69a291c442fb78f6798a6c04",
+  "description": "Coordinates risk analysis, clause summarization, and redline generation sub-agents; aggregates their outputs into a unified contract review report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "risk_assessment": {
+      "risks": [
+        {
+          "risk_name": "string",
+          "category": "string",
+          "severity": "string",
+          "description": "string",
+          "affected_clause": "string",
+          "recommendation": "string"
+        }
+      ],
+      "risk_summary": {
+        "total_risks": "number",
+        "critical_count": "number",
+        "high_count": "number",
+        "medium_count": "number",
+        "low_count": "number",
+        "overall_risk_level": "string"
+      }
+    },
+    "clause_summaries": {
+      "clauses": [
+        {
+          "clause_title": "string",
+          "section_reference": "string",
+          "original_excerpt": "string",
+          "plain_language_summary": "string",
+          "significance": "string",
+          "key_implications": "string"
+        }
+      ],
+      "contract_overview": {
+        "contract_type": "string",
+        "parties": "string",
+        "effective_date": "string",
+        "total_clauses_analyzed": "number"
+      }
+    },
+    "redline_suggestions": {
+      "redlines": [
+        {
+          "clause_reference": "string",
+          "original_text": "string",
+          "suggested_revision": "string",
+          "priority": "string",
+          "category": "string",
+          "rationale": "string",
+          "negotiation_note": "string"
+        }
+      ],
+      "redline_summary": {
+        "total_suggestions": "number",
+        "critical_count": "number",
+        "high_count": "number",
+        "medium_count": "number",
+        "low_count": "number",
+        "overall_assessment": "string"
+      }
+    }
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "risk_assessment": {
+      "risks": [
+        {
+          "risk_name": "sample string",
+          "category": "sample string",
+          "severity": "sample string",
+          "description": "sample string",
+          "affected_clause": "sample string",
+          "recommendation": "sample string"
+        }
+      ],
+      "risk_summary": {
+        "total_risks": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0,
+        "overall_risk_level": "sample string"
+      }
+    },
+    "clause_summaries": {
+      "clauses": [
+        {
+          "clause_title": "sample string",
+          "section_reference": "sample string",
+          "original_excerpt": "sample string",
+          "plain_language_summary": "sample string",
+          "significance": "sample string",
+          "key_implications": "sample string"
+        }
+      ],
+      "contract_overview": {
+        "contract_type": "sample string",
+        "parties": "sample string",
+        "effective_date": "sample string",
+        "total_clauses_analyzed": 0
+      }
+    },
+    "redline_suggestions": {
+      "redlines": [
+        {
+          "clause_reference": "sample string",
+          "original_text": "sample string",
+          "suggested_revision": "sample string",
+          "priority": "sample string",
+          "category": "sample string",
+          "rationale": "sample string",
+          "negotiation_note": "sample string"
+        }
+      ],
+      "redline_summary": {
+        "total_suggestions": 0,
+        "critical_count": 0,
+        "high_count": 0,
+        "medium_count": 0,
+        "low_count": 0,
+        "overall_assessment": "sample string"
+      }
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "agents": {
+    "contract_review_coordinator": {
+      "agent_id": "69a291c442fb78f6798a6c04",
+      "type": "manager"
+    },
+    "risk_analysis_agent": {
+      "agent_id": "69a291aae72641e0c6070b83",
+      "type": "sub-agent"
+    },
+    "clause_summarizer_agent": {
+      "agent_id": "69a291abc36765d79726f198",
+      "type": "sub-agent"
+    },
+    "redline_advisor_agent": {
+      "agent_id": "69a291abe5f04a341499c67b",
+      "type": "sub-agent"
+    }
+  }
+}

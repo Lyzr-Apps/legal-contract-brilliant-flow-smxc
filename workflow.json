@@ -1,0 +1,102 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Contract Upload",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Contract Review Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69a291c442fb78f6798a6c04",
+        "provider": "openai",
+        "model": "gpt-4.1"
+      },
+      {
+        "id": "risk_agent",
+        "type": "Agent",
+        "label": "Risk Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a291aae72641e0c6070b83",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-latest"
+      },
+      {
+        "id": "clause_agent",
+        "type": "Agent",
+        "label": "Clause Summarizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a291abc36765d79726f198",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-latest"
+      },
+      {
+        "id": "redline_agent",
+        "type": "Agent",
+        "label": "Redline Advisor Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a291abe5f04a341499c67b",
+        "provider": "anthropic",
+        "model": "claude-3-5-sonnet-latest"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Review Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "risk_agent" },
+      { "source": "manager_agent", "target": "clause_agent" },
+      { "source": "manager_agent", "target": "redline_agent" },
+      { "source": "risk_agent", "target": "output_node" },
+      { "source": "clause_agent", "target": "output_node" },
+      { "source": "redline_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a291c442fb78f6798a6c04",
+      "name": "Contract Review Coordinator",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "managed_agents": [
+        "69a291aae72641e0c6070b83",
+        "69a291abc36765d79726f198",
+        "69a291abe5f04a341499c67b"
+      ]
+    },
+    {
+      "agent_id": "69a291aae72641e0c6070b83",
+      "name": "Risk Analysis Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "temperature": 0.3
+    },
+    {
+      "agent_id": "69a291abc36765d79726f198",
+      "name": "Clause Summarizer Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "temperature": 0.3
+    },
+    {
+      "agent_id": "69a291abe5f04a341499c67b",
+      "name": "Redline Advisor Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "temperature": 0.4
+    }
+  ]
+}
